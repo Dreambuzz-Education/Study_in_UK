@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study in UK | Dreambuzz Education</title>
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://dreambuzzbd.com/frontend/assets/images/logo.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="https://dreambuzzbd.com/frontend/assets/images/logo.png"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        line-height: 1.6;
+        background: #f9f9f9;
+        color: #333;
+        overflow-x: hidden;
+      }
+
+      /* Animated gradient header */
+      header {
+        background: linear-gradient(270deg, #004aad, #0077ff, #00c6ff);
+        background-size: 600% 600%;
+        animation: gradientShift 15s ease infinite;
+        color: #fff;
+        text-align: center;
+        padding: 3rem 1rem;
+      }
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+      header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        animation: fadeDown 1.2s ease;
+      }
+      header p {
+        font-size: 1.2rem;
+        animation: fadeUp 1.2s ease;
+      }
+      @keyframes fadeDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      nav {
+        background: #fff;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        padding: 0.5rem;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+      nav a {
+        margin: 0.5rem 1rem;
+        text-decoration: none;
+        color: #004aad;
+        font-weight: bold;
+        position: relative;
+        transition: color 0.3s;
+      }
+      nav a::after {
+        content: "";
+        position: absolute;
+        width: 0%;
+        height: 2px;
+        left: 0;
+        bottom: -5px;
+        background: #0077ff;
+        transition: width 0.3s;
+      }
+      nav a:hover {
+        color: #0077ff;
+      }
+      nav a:hover::after {
+        width: 100%;
+      }
+
+      section {
+        padding: 3rem 1rem;
+        max-width: 1100px;
+        margin: auto;
+        animation: fadeIn 1.5s ease;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      h2 {
+        text-align: center;
+        color: #004aad;
+        margin-bottom: 1.5rem;
+        font-size: 1.8rem;
+        position: relative;
+      }
+      h2::after {
+        content: "";
+        width: 60px;
+        height: 3px;
+        background: #0077ff;
+        display: block;
+        margin: 0.5rem auto 0;
+        border-radius: 2px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1rem;
+      }
+      .card {
+        background: #fff;
+        padding: 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: transform 0.4s, box-shadow 0.4s;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: slideUp 1.2s ease forwards;
+      }
+      @keyframes slideUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        margin: 0.5rem;
+        border: none;
+        border-radius: 25px;
+        background: linear-gradient(135deg, #004aad, #0077ff);
+        color: #fff;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 119, 255, 0.4);
+      }
+
+      .form-container {
+        text-align: center;
+      }
+      iframe {
+        width: 100%;
+        min-height: 600px;
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      footer {
+        background: #004aad;
+        color: #fff;
+        text-align: center;
+        padding: 1rem;
+      }
+
+      #videos {
+        text-align: center;
+        padding: 40px 20px;
+        background: #f9fafb;
+      }
+
+      #videos h2 {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+        color: #333;
+      }
+
+      .video-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+      }
+
+      .video-card {
+        background: #fff;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .video-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+      }
+
+      .video-card iframe {
+        width: 100%;
+        aspect-ratio: 16 / 9; /* keeps it responsive */
+        border: none;
+      }
+
+      @media (max-width: 768px) {
+        header h1 {
+          font-size: 2rem;
+        }
+        header p {
+          font-size: 1rem;
+        }
+        nav a {
+          margin: 0.5rem;
+        }
+        h2 {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <img
+        src="https://dreambuzzbd.com/frontend/assets/images/logo.png"
+        alt="Dreambuzz Education Logo"
+      />
+      <h1>Study in UK with Dreambuzz Education</h1>
+      <p>Turn Your Study Abroad Dream Into Reality 🌏</p>
+      <a href="#apply" class="btn">Apply Now</a>
+      <a href="https://wa.me/8801939555222" target="_blank" class="btn"
+        >Book Free Consultation</a
+      >
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+      <a href="#benefits">Benefits</a>
+      <a href="#why">Why Choose Us</a>
+      <a href="#apply">Apply</a>
+      <a href="#contact">Contact Us</a>
+      <a href="#videos">Videos</a>
+    </nav>
+
+    <!-- Benefits Section -->
+    <section id="benefits">
+      <h2>✨ Benefits of Studying in the UK</h2>
+      <div class="grid">
+        <div class="card">
+          🎓 World-Renowned Universities – Degrees from UK institutions are
+          globally respected.
+        </div>
+        <div class="card">
+          ⏳ Shorter Study Duration – Bachelor’s in 3 years, Master’s in just 1
+          year.
+        </div>
+        <div class="card">
+          💼 Post-Study Work Visa – Stay back for 2 years (3 years for PhD)
+          after graduation.
+        </div>
+        <div class="card">
+          🌍 Global Career Opportunities – UK graduates are highly employable
+          worldwide.
+        </div>
+        <div class="card">
+          👨‍👩‍👧 Dependent Visa Option – Bring your spouse and children with you.
+        </div>
+        <div class="card">
+          💼 Dependent Work Rights – Your partner can work full-time in the UK.
+        </div>
+        <div class="card">
+          📚 Free Child Education – Children of students get access to free
+          schooling.
+        </div>
+        <div class="card">
+          💼 Work While You Study – Up to 20 hrs/week during term & full-time in
+          holidays.
+        </div>
+        <div class="card">
+          🌐 Multicultural Environment – Study in one of the most diverse
+          countries in the world.
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why">
+      <h2>📌 Why Choose Dreambuzz Education?</h2>
+      <div class="grid">
+        <div class="card">✈️🌍 Free Admission Guidance</div>
+        <div class="card">✈️🌍 Fast & Hassle-Free Visa Processing</div>
+        <div class="card">✈️🌍 Scholarship Assistance (Up to 15000 NZD)</div>
+        <div class="card">✈️🌍 Trusted by Hundreds of Students Every Year</div>
+      </div>
+    </section>
+
+    <!--Gallery-->
+    <section id="videos">
+      <h2 style="color: #004aad;">🎥 Glimpse of Our Previous Success</h2>
+      <div class="video-grid">
+        <div class="video-card">
+          <iframe
+            src="https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2FDreambuzz.Education%2Fvideos%2F1384351442634254%2F&show_text=true&width=560&t=0"
+            frameborder="0"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="video-card">
+          <div class="video-card">
+            <iframe
+              src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F598560262950501%2F&show_text=true&width=476&t=0"
+              frameborder="0"
+              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <iframe
+            src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F666154253122419%2F&show_text=true&width=476&t=0"
+            frameborder="0"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Apply Now -->
+    <section id="apply">
+      <h2>📞 Apply Now & Get Free Consultation</h2>
+      <div class="form-container">
+        <!-- Replace FORM_ID with your actual Google Form ID -->
+        <iframe src="https://forms.gle/1X3RZc3z9dGXYgXYA">Loading…</iframe>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2>📩 Contact Us</h2>
+      <p>Email: info@dreambuzzbd.com</p>
+      <p>Hotline: +880 9614-555222</p>
+      <p>
+        WhatsApp:
+        <a href="https://wa.me/8801939555222" target="_blank"
+          >+880 1939-555222 (Chat with Us)</a
+        >
+      </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2025 Dreambuzz Education. All Rights Reserved.</p>
+    </footer>
+  </body>
+</html>
